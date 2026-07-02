@@ -1,14 +1,18 @@
 :root {
-  --bg: #f4f7f4;
+  --bg: #f3f7f6;
   --panel: #ffffff;
   --text: #1f2a24;
   --muted: #65736b;
   --primary: #1f8f62;
   --primary-dark: #166b49;
+  --accent: #2f7f95;
+  --accent-soft: #e8f3f6;
   --border: #d8e2dc;
   --soft: #edf6f1;
   --danger: #a64032;
-  --shadow: 0 12px 30px rgba(31, 42, 36, 0.08);
+  --warning-soft: #fff3f0;
+  --shadow: 0 16px 36px rgba(31, 42, 36, 0.09);
+  --shadow-soft: 0 8px 20px rgba(31, 42, 36, 0.06);
 }
 
 * {
@@ -18,9 +22,12 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    linear-gradient(135deg, rgba(31, 143, 98, 0.08), rgba(47, 127, 149, 0.08)),
+    var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
 }
 
 h1,
@@ -61,6 +68,11 @@ button.secondary:hover {
   background: #d7e4dc;
 }
 
+button:focus-visible {
+  outline: 3px solid rgba(47, 127, 149, 0.28);
+  outline-offset: 3px;
+}
+
 label {
   color: var(--muted);
   font-size: 0.92rem;
@@ -76,6 +88,7 @@ textarea {
   background: #ffffff;
   color: var(--text);
   padding: 11px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 textarea {
@@ -86,7 +99,8 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--primary);
-  outline: 3px solid rgba(31, 143, 98, 0.15);
+  box-shadow: 0 0 0 3px rgba(31, 143, 98, 0.14);
+  outline: 0;
 }
 
 .login-page {
@@ -108,7 +122,8 @@ textarea:focus {
 }
 
 .login-card {
-  padding: 34px;
+  border-top: 5px solid var(--primary);
+  padding: 36px;
 }
 
 .eyebrow {
@@ -133,12 +148,15 @@ textarea:focus {
 
 .topbar {
   align-items: center;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 18px clamp(16px, 4vw, 48px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
 .user-box {
@@ -158,11 +176,11 @@ textarea:focus {
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 24px clamp(16px, 4vw, 48px) 40px;
+  padding: 28px clamp(16px, 4vw, 48px) 42px;
 }
 
 .panel-section {
-  padding: 22px;
+  padding: 24px;
 }
 
 .history-section {
@@ -170,9 +188,11 @@ textarea:focus {
 }
 
 .section-title {
+  border-bottom: 1px solid var(--border);
   display: grid;
   gap: 6px;
   margin-bottom: 18px;
+  padding-bottom: 14px;
 }
 
 .section-title p {
@@ -191,7 +211,7 @@ textarea:focus {
 
 .result-box {
   align-content: center;
-  background: var(--soft);
+  background: linear-gradient(135deg, var(--soft), var(--accent-soft));
   border: 1px solid #cfe3d8;
   border-radius: 8px;
   display: grid;
@@ -213,12 +233,14 @@ textarea:focus {
   border: 1px solid var(--border);
   border-radius: 8px;
   margin: 16px 0;
-  padding: 14px;
+  padding: 16px;
 }
 
 .patient-summary {
-  background: var(--soft);
+  background: linear-gradient(135deg, var(--soft), #ffffff);
+  border-left: 5px solid var(--accent);
   line-height: 1.7;
+  box-shadow: var(--shadow-soft);
 }
 
 .empty {
@@ -238,7 +260,7 @@ textarea:focus {
 .history-list {
   background: #fbfdfc;
   display: grid;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 0;
 }
 
@@ -249,7 +271,8 @@ textarea:focus {
   border-radius: 8px;
   display: grid;
   gap: 10px;
-  padding: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
 }
 
 .consultation-card header {
@@ -271,6 +294,7 @@ textarea:focus {
 
 .consultation-card p {
   line-height: 1.5;
+  margin-top: 4px;
 }
 
 .consultation-card button {
@@ -288,7 +312,7 @@ textarea:focus {
 }
 
 .validation-message {
-  background: #fff3f0;
+  background: var(--warning-soft);
   border: 1px solid #e3b2a8;
   border-radius: 6px;
   color: var(--danger);
