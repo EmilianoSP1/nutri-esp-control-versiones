@@ -1,5 +1,7 @@
+// Modulo de consultas: guarda, ordena y muestra el historial del paciente.
 const CONSULTATIONS_KEY = "nutriESP_consultas";
 
+// Lee todas las consultas guardadas en el navegador.
 export function obtenerConsultas() {
   const consultasGuardadas = localStorage.getItem(CONSULTATIONS_KEY);
   return consultasGuardadas ? JSON.parse(consultasGuardadas) : [];
@@ -9,6 +11,7 @@ export function guardarConsultas(consultas) {
   localStorage.setItem(CONSULTATIONS_KEY, JSON.stringify(consultas));
 }
 
+// Filtra por paciente y ordena de la consulta mas reciente a la mas antigua.
 export function obtenerConsultasPorPaciente(idPaciente) {
   return obtenerConsultas()
     .filter((consulta) => consulta.idPaciente === idPaciente)
@@ -19,6 +22,7 @@ export function obtenerConsultasPorPaciente(idPaciente) {
     });
 }
 
+// Crea una consulta nueva o actualiza una existente si ya tiene id.
 export function guardarConsulta(datosConsulta) {
   const consultas = obtenerConsultas();
 
@@ -52,6 +56,7 @@ export function buscarConsultaPorId(idConsulta) {
   return obtenerConsultas().find((consulta) => consulta.id === idConsulta) || null;
 }
 
+// Dibuja el historial visible y conecta el boton de edicion.
 export function renderizarHistorial(contenedor, idPaciente, onEditar) {
   if (!idPaciente) {
     contenedor.classList.add("empty");

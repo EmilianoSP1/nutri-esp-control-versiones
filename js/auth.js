@@ -1,5 +1,7 @@
+// Modulo de autenticacion: maneja la sesion del nutriologo y protege el panel.
 const SESSION_KEY = "nutriESP_nutriologo";
 
+// Guarda el nombre del nutriologo solo durante la sesion actual del navegador.
 export function guardarSesion(nombre) {
   sessionStorage.setItem(SESSION_KEY, nombre.trim());
 }
@@ -13,6 +15,7 @@ export function cerrarSesion() {
   window.location.href = "./index.html";
 }
 
+// Evita que alguien entre a panel.html sin haber iniciado sesion.
 export function protegerPanel() {
   const nutriologo = obtenerNutriologo();
 
@@ -24,6 +27,7 @@ export function protegerPanel() {
   return nutriologo;
 }
 
+// Conecta el formulario de login con el guardado de sesion.
 export function iniciarLogin() {
   const formLogin = document.querySelector("#loginForm");
 

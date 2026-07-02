@@ -1,5 +1,7 @@
+// Modulo de pacientes: registra datos antropometricos y calcula IMC.
 const PATIENTS_KEY = "nutriESP_pacientes";
 
+// Lee la lista de pacientes guardada en el navegador.
 export function obtenerPacientes() {
   const pacientesGuardados = localStorage.getItem(PATIENTS_KEY);
   return pacientesGuardados ? JSON.parse(pacientesGuardados) : [];
@@ -9,6 +11,7 @@ export function guardarPacientes(pacientes) {
   localStorage.setItem(PATIENTS_KEY, JSON.stringify(pacientes));
 }
 
+// Calcula el IMC usando peso en kg y altura en centimetros.
 export function calcularImc(peso, alturaCm) {
   const alturaMetros = Number(alturaCm) / 100;
 
@@ -19,6 +22,7 @@ export function calcularImc(peso, alturaCm) {
   return Number((Number(peso) / (alturaMetros * alturaMetros)).toFixed(2));
 }
 
+// Clasifica el IMC con los rangos basicos usados en la practica.
 export function obtenerDiagnostico(imc) {
   if (!imc) {
     return "Sin diagnostico";
@@ -39,6 +43,7 @@ export function obtenerDiagnostico(imc) {
   return "Obesidad";
 }
 
+// Prepara el objeto completo del paciente antes de guardarlo.
 export function crearPaciente({ nombre, edad, peso, altura }) {
   const imc = calcularImc(peso, altura);
   const diagnostico = obtenerDiagnostico(imc);
@@ -55,6 +60,7 @@ export function crearPaciente({ nombre, edad, peso, altura }) {
   };
 }
 
+// Agrega un paciente nuevo sin borrar los anteriores.
 export function agregarPaciente(datosPaciente) {
   const pacientes = obtenerPacientes();
   const paciente = crearPaciente(datosPaciente);
@@ -69,6 +75,7 @@ export function buscarPacientePorId(idPaciente) {
   return obtenerPacientes().find((paciente) => paciente.id === idPaciente) || null;
 }
 
+// Llena el menu desplegable con los pacientes disponibles.
 export function renderizarPacientes(selectPaciente, idSeleccionado = "") {
   const pacientes = obtenerPacientes();
 
@@ -84,6 +91,7 @@ export function renderizarPacientes(selectPaciente, idSeleccionado = "") {
   selectPaciente.value = idSeleccionado;
 }
 
+// Muestra en pantalla los datos principales del paciente seleccionado.
 export function renderizarResumenPaciente(contenedor, paciente) {
   if (!paciente) {
     contenedor.classList.add("empty");

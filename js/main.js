@@ -1,3 +1,4 @@
+// Modulo principal: conecta la interfaz del panel con autenticacion, pacientes y consultas.
 import { cerrarSesion, protegerPanel } from "./auth.js";
 import {
   agregarPaciente,
@@ -38,6 +39,7 @@ const btnCancelarEdicion = document.querySelector("#btnCancelarEdicion");
 const historialConsultas = document.querySelector("#historialConsultas");
 const mensajeConsulta = document.querySelector("#mensajeConsulta");
 
+// Prepara datos iniciales del panel cuando existe una sesion valida.
 function iniciarPanel() {
   if (!nutriologo) {
     return;
@@ -50,6 +52,7 @@ function iniciarPanel() {
   actualizarPacienteSeleccionado();
 }
 
+// Usa la fecha y hora actuales como valores iniciales de la consulta.
 function establecerFechaHoraActual() {
   const ahora = new Date();
   const fecha = ahora.toISOString().slice(0, 10);
@@ -59,6 +62,7 @@ function establecerFechaHoraActual() {
   horaConsulta.value = hora;
 }
 
+// Actualiza el IMC mostrado mientras se escribe peso o altura.
 function actualizarImcPreview() {
   const imc = calcularImc(pesoPaciente.value, alturaPaciente.value);
 
@@ -66,6 +70,7 @@ function actualizarImcPreview() {
   vistaDiagnostico.textContent = imc ? obtenerDiagnostico(imc) : "Completa peso y altura";
 }
 
+// Muestra mensajes de validacion dentro de cada formulario.
 function mostrarMensaje(contenedor, texto) {
   contenedor.textContent = texto;
   contenedor.classList.remove("hidden");
@@ -76,6 +81,7 @@ function limpiarMensaje(contenedor) {
   contenedor.classList.add("hidden");
 }
 
+// Revisa los datos del paciente antes de guardarlos.
 function validarPaciente() {
   const nombre = nombrePaciente.value.trim();
   const edad = Number(edadPaciente.value);
@@ -101,6 +107,7 @@ function validarPaciente() {
   return "";
 }
 
+// Revisa que la consulta tenga paciente, fecha, hora y notas.
 function validarConsulta() {
   if (!selectPaciente.value) {
     return "Primero selecciona un paciente.";
@@ -132,6 +139,7 @@ function limpiarFormularioPaciente() {
   nombrePaciente.focus();
 }
 
+// Limpia el formulario para capturar una nueva consulta.
 function limpiarFormularioConsulta() {
   formConsulta.reset();
   consultaId.value = "";
@@ -141,6 +149,7 @@ function limpiarFormularioConsulta() {
   establecerFechaHoraActual();
 }
 
+// Actualiza resumen e historial al cambiar de paciente.
 function actualizarPacienteSeleccionado() {
   const paciente = buscarPacientePorId(selectPaciente.value);
 
@@ -149,6 +158,7 @@ function actualizarPacienteSeleccionado() {
   limpiarFormularioConsulta();
 }
 
+// Carga una consulta existente en el formulario para editarla.
 function cargarConsultaParaEditar(idConsulta) {
   const consulta = buscarConsultaPorId(idConsulta);
 
