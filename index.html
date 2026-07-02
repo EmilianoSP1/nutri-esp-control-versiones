@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutri ESP | Login</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <section class="login-card">
+      <p class="eyebrow">Clinica de nutricion</p>
+      <h1>Nutri ESP</h1>
+      <p class="intro">Sistema local para registro de pacientes, calculo de IMC y control de consultas.</p>
+
+      <form id="loginForm" class="form">
+        <label for="nombreNutriologo">Nombre del nutriologo</label>
+        <input
+          type="text"
+          id="nombreNutriologo"
+          name="nombreNutriologo"
+          placeholder="Ej. Emiliano Sanchez Perez"
+          autocomplete="name"
+          required
+        >
+        <button type="submit">Entrar al panel</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

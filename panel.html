@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutri ESP | Panel</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Panel clinico</p>
+      <h1>Nutri ESP</h1>
+    </div>
+    <div class="user-box">
+      <span id="nombreNutriologoActivo"></span>
+      <button id="btnCerrarSesion" type="button" class="secondary">Cerrar sesion</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel-section">
+      <div class="section-title">
+        <h2>Preregistro antropometrico</h2>
+        <p>Guarda los datos principales del paciente una sola vez.</p>
+      </div>
+
+      <form id="formPaciente" class="grid-form">
+        <div class="field full">
+          <label for="nombrePaciente">Nombre del paciente</label>
+          <input type="text" id="nombrePaciente" required>
+        </div>
+
+        <div class="field">
+          <label for="edadPaciente">Edad</label>
+          <input type="number" id="edadPaciente" min="1" max="120" required>
+        </div>
+
+        <div class="field">
+          <label for="pesoPaciente">Peso (kg)</label>
+          <input type="number" id="pesoPaciente" min="1" step="0.1" required>
+        </div>
+
+        <div class="field">
+          <label for="alturaPaciente">Altura (cm)</label>
+          <input type="number" id="alturaPaciente" min="30" max="250" step="0.1" required>
+        </div>
+
+        <div class="result-box">
+          <span>IMC estimado</span>
+          <strong id="vistaImc">--</strong>
+          <small id="vistaDiagnostico">Completa peso y altura</small>
+        </div>
+
+        <button type="submit" class="full">Guardar paciente</button>
+      </form>
+    </section>
+
+    <section class="panel-section">
+      <div class="section-title">
+        <h2>Consulta del dia</h2>
+        <p>Selecciona un paciente registrado y agrega su evolucion.</p>
+      </div>
+
+      <div class="field">
+        <label for="selectPaciente">Paciente</label>
+        <select id="selectPaciente">
+          <option value="">Selecciona un paciente</option>
+        </select>
+      </div>
+
+      <div id="datosPaciente" class="patient-summary empty">
+        Selecciona un paciente para ver sus datos.
+      </div>
+
+      <form id="formConsulta" class="grid-form">
+        <input type="hidden" id="consultaId">
+
+        <div class="field">
+          <label for="fechaConsulta">Fecha</label>
+          <input type="date" id="fechaConsulta" required>
+        </div>
+
+        <div class="field">
+          <label for="horaConsulta">Hora</label>
+          <input type="time" id="horaConsulta" required>
+        </div>
+
+        <div class="field full">
+          <label for="evolucionConsulta">Evolucion del paciente</label>
+          <textarea id="evolucionConsulta" rows="4" required></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="planConsulta">Plan de alimentacion</label>
+          <textarea id="planConsulta" rows="4" required></textarea>
+        </div>
+
+        <div class="form-actions full">
+          <button type="submit" id="btnGuardarConsulta">Guardar consulta</button>
+          <button type="button" id="btnCancelarEdicion" class="secondary hidden">Cancelar edicion</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel-section history-section">
+      <div class="section-title">
+        <h2>Historial cronologico</h2>
+        <p>La consulta mas reciente aparece primero.</p>
+      </div>
+      <div id="historialConsultas" class="history-list empty">
+        Selecciona un paciente para consultar su historial.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

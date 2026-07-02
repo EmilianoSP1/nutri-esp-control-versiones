@@ -1,0 +1,153 @@
+import { cerrarSesion, protegerPanel } from "./auth.js";
+import {
+  agregarPaciente,
+  buscarPacientePorId,
+  calcularImc,
+  obtenerDiagnostico,
+  renderizarPacientes,
+  renderizarResumenPaciente
+} from "./pacientes.js";
+import {
+  buscarConsultaPorId,
+  guardarConsulta,
+  renderizarHistorial
+} from "./consultas.js";
+
+const nutriologo = protegerPanel();
+
+const nombreNutriologoActivo = document.querySelector("#nombreNutriologoActivo");
+const btnCerrarSesion = document.querySelector("#btnCerrarSesion");
+const formPaciente = document.querySelector("#formPaciente");
+const nombrePaciente = document.querySelector("#nombrePaciente");
+const edadPaciente = document.querySelector("#edadPaciente");
+const pesoPaciente = document.querySelector("#pesoPaciente");
+const alturaPaciente = document.querySelector("#alturaPaciente");
+const vistaImc = document.querySelector("#vistaImc");
+const vistaDiagnostico = document.querySelector("#vistaDiagnostico");
+const selectPaciente = document.querySelector("#selectPaciente");
+const datosPaciente = document.querySelector("#datosPaciente");
+const formConsulta = document.querySelector("#formConsulta");
+const consultaId = document.querySelector("#consultaId");
+const fechaConsulta = document.querySelector("#fechaConsulta");
+const horaConsulta = document.querySelector("#horaConsulta");
+const evolucionConsulta = document.querySelector("#evolucionConsulta");
+const planConsulta = document.querySelector("#planConsulta");
+const btnGuardarConsulta = document.querySelector("#btnGuardarConsulta");
+const btnCancelarEdicion = document.querySelector("#btnCancelarEdicion");
+const historialConsultas = document.querySelector("#historialConsultas");
+
+function iniciarPanel() {
+  if (!nutriologo) {
+    return;
+  }
+
+  nombreNutriologoActivo.textContent = `Nutriologo: ${nutriologo}`;
+  renderizarPacientes(selectPaciente);
+  establecerFechaHoraActual();
+  actualizarImcPreview();
+  actualizarPacienteSeleccionado();
+}
+
+function establecerFechaHoraActual() {
+  const ahora = new Date();
+  const fecha = ahora.toISOString().slice(0, 10);
+  const hora = ahora.toTimeString().slice(0, 5);
+
+  fechaConsulta.value = fecha;
+  horaConsulta.value = hora;
+}
+
+function actualizarImcPreview() {
+  const imc = calcularImc(pesoPaciente.value, alturaPaciente.value);
+
+  vistaImc.textContent = imc || "--";
+  vistaDiagnostico.textContent = imc ? obtenerDiagnostico(imc) : "Completa peso y altura";
+}
+
+function limpiarFormularioPaciente() {
+  formPaciente.reset();
+  actualizarImcPreview();
+  nombrePaciente.focus();
+}
+
+function limpiarFormularioConsulta() {
+  formConsulta.reset();
+  consultaId.value = "";
+  btnGuardarConsulta.textContent = "Guardar consulta";
+  btnCancelarEdicion.classList.add("hidden");
+  establecerFechaHoraActual();
+}
+
+function actualizarPacienteSeleccionado() {
+  const paciente = buscarPacientePorId(selectPaciente.value);
+
+  renderizarResumenPaciente(datosPaciente, paciente);
+  renderizarHistorial(historialConsultas, selectPaciente.value, cargarConsultaParaEditar);
+  limpiarFormularioConsulta();
+}
+
+function cargarConsultaParaEditar(idConsulta) {
+  const consulta = buscarConsultaPorId(idConsulta);
+
+  if (!consulta) {
+    return;
+  }
+
+  consultaId.value = consulta.id;
+  fechaConsulta.value = consulta.fecha;
+  horaConsulta.value = consulta.hora;
+  evolucionConsulta.value = consulta.evolucion;
+  planConsulta.value = consulta.plan;
+  btnGuardarConsulta.textContent = "Actualizar consulta";
+  btnCancelarEdicion.classList.remove("hidden");
+  evolucionConsulta.focus();
+}
+
+btnCerrarSesion.addEventListener("click", cerrarSesion);
+
+[pesoPaciente, alturaPaciente].forEach((input) => {
+  input.addEventListener("input", actualizarImcPreview);
+});
+
+formPaciente.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const paciente = agregarPaciente({
+    nombre: nombrePaciente.value,
+    edad: edadPaciente.value,
+    peso: pesoPaciente.value,
+    altura: alturaPaciente.value
+  });
+
+  renderizarPacientes(selectPaciente, paciente.id);
+  limpiarFormularioPaciente();
+  actualizarPacienteSeleccionado();
+});
+
+selectPaciente.addEventListener("change", actualizarPacienteSeleccionado);
+
+formConsulta.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!selectPaciente.value) {
+    historialConsultas.classList.add("empty");
+    historialConsultas.innerHTML = '<span class="error-text">Primero selecciona un paciente.</span>';
+    return;
+  }
+
+  guardarConsulta({
+    id: consultaId.value,
+    idPaciente: selectPaciente.value,
+    fecha: fechaConsulta.value,
+    hora: horaConsulta.value,
+    evolucion: evolucionConsulta.value.trim(),
+    plan: planConsulta.value.trim()
+  });
+
+  limpiarFormularioConsulta();
+  renderizarHistorial(historialConsultas, selectPaciente.value, cargarConsultaParaEditar);
+});
+
+btnCancelarEdicion.addEventListener("click", limpiarFormularioConsulta);
+
+iniciarPanel();
