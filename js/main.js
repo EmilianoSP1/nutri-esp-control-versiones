@@ -24,6 +24,7 @@ const pesoPaciente = document.querySelector("#pesoPaciente");
 const alturaPaciente = document.querySelector("#alturaPaciente");
 const vistaImc = document.querySelector("#vistaImc");
 const vistaDiagnostico = document.querySelector("#vistaDiagnostico");
+const mensajePaciente = document.querySelector("#mensajePaciente");
 const selectPaciente = document.querySelector("#selectPaciente");
 const datosPaciente = document.querySelector("#datosPaciente");
 const formConsulta = document.querySelector("#formConsulta");
@@ -35,6 +36,7 @@ const planConsulta = document.querySelector("#planConsulta");
 const btnGuardarConsulta = document.querySelector("#btnGuardarConsulta");
 const btnCancelarEdicion = document.querySelector("#btnCancelarEdicion");
 const historialConsultas = document.querySelector("#historialConsultas");
+const mensajeConsulta = document.querySelector("#mensajeConsulta");
 
 function iniciarPanel() {
   if (!nutriologo) {
@@ -64,9 +66,69 @@ function actualizarImcPreview() {
   vistaDiagnostico.textContent = imc ? obtenerDiagnostico(imc) : "Completa peso y altura";
 }
 
+function mostrarMensaje(contenedor, texto) {
+  contenedor.textContent = texto;
+  contenedor.classList.remove("hidden");
+}
+
+function limpiarMensaje(contenedor) {
+  contenedor.textContent = "";
+  contenedor.classList.add("hidden");
+}
+
+function validarPaciente() {
+  const nombre = nombrePaciente.value.trim();
+  const edad = Number(edadPaciente.value);
+  const peso = Number(pesoPaciente.value);
+  const altura = Number(alturaPaciente.value);
+
+  if (!nombre) {
+    return "Escribe el nombre del paciente.";
+  }
+
+  if (!Number.isInteger(edad) || edad < 1 || edad > 120) {
+    return "La edad debe ser un numero entero entre 1 y 120.";
+  }
+
+  if (!peso || peso <= 0) {
+    return "El peso debe ser mayor a 0 kg.";
+  }
+
+  if (!altura || altura < 30 || altura > 250) {
+    return "La altura debe estar entre 30 cm y 250 cm.";
+  }
+
+  return "";
+}
+
+function validarConsulta() {
+  if (!selectPaciente.value) {
+    return "Primero selecciona un paciente.";
+  }
+
+  if (!fechaConsulta.value) {
+    return "Selecciona la fecha de la consulta.";
+  }
+
+  if (!horaConsulta.value) {
+    return "Selecciona la hora de la consulta.";
+  }
+
+  if (!evolucionConsulta.value.trim()) {
+    return "Escribe la evolucion del paciente.";
+  }
+
+  if (!planConsulta.value.trim()) {
+    return "Escribe el plan de alimentacion.";
+  }
+
+  return "";
+}
+
 function limpiarFormularioPaciente() {
   formPaciente.reset();
   actualizarImcPreview();
+  limpiarMensaje(mensajePaciente);
   nombrePaciente.focus();
 }
 
@@ -75,6 +137,7 @@ function limpiarFormularioConsulta() {
   consultaId.value = "";
   btnGuardarConsulta.textContent = "Guardar consulta";
   btnCancelarEdicion.classList.add("hidden");
+  limpiarMensaje(mensajeConsulta);
   establecerFechaHoraActual();
 }
 
@@ -109,8 +172,24 @@ btnCerrarSesion.addEventListener("click", cerrarSesion);
   input.addEventListener("input", actualizarImcPreview);
 });
 
+[nombrePaciente, edadPaciente, pesoPaciente, alturaPaciente].forEach((input) => {
+  input.addEventListener("input", () => limpiarMensaje(mensajePaciente));
+});
+
+[selectPaciente, fechaConsulta, horaConsulta, evolucionConsulta, planConsulta].forEach((input) => {
+  input.addEventListener("input", () => limpiarMensaje(mensajeConsulta));
+  input.addEventListener("change", () => limpiarMensaje(mensajeConsulta));
+});
+
 formPaciente.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  const errorPaciente = validarPaciente();
+
+  if (errorPaciente) {
+    mostrarMensaje(mensajePaciente, errorPaciente);
+    return;
+  }
 
   const paciente = agregarPaciente({
     nombre: nombrePaciente.value,
@@ -129,9 +208,10 @@ selectPaciente.addEventListener("change", actualizarPacienteSeleccionado);
 formConsulta.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  if (!selectPaciente.value) {
-    historialConsultas.classList.add("empty");
-    historialConsultas.innerHTML = '<span class="error-text">Primero selecciona un paciente.</span>';
+  const errorConsulta = validarConsulta();
+
+  if (errorConsulta) {
+    mostrarMensaje(mensajeConsulta, errorConsulta);
     return;
   }
 

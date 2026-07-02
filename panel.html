@@ -25,7 +25,7 @@
         <p>Guarda los datos principales del paciente una sola vez.</p>
       </div>
 
-      <form id="formPaciente" class="grid-form">
+      <form id="formPaciente" class="grid-form" novalidate>
         <div class="field full">
           <label for="nombrePaciente">Nombre del paciente</label>
           <input type="text" id="nombrePaciente" required>
@@ -52,6 +52,7 @@
           <small id="vistaDiagnostico">Completa peso y altura</small>
         </div>
 
+        <p id="mensajePaciente" class="validation-message full hidden" role="alert"></p>
         <button type="submit" class="full">Guardar paciente</button>
       </form>
     </section>
@@ -73,7 +74,7 @@
         Selecciona un paciente para ver sus datos.
       </div>
 
-      <form id="formConsulta" class="grid-form">
+      <form id="formConsulta" class="grid-form" novalidate>
         <input type="hidden" id="consultaId">
 
         <div class="field">
@@ -95,6 +96,8 @@
           <label for="planConsulta">Plan de alimentacion</label>
           <textarea id="planConsulta" rows="4" required></textarea>
         </div>
+
+        <p id="mensajeConsulta" class="validation-message full hidden" role="alert"></p>
 
         <div class="form-actions full">
           <button type="submit" id="btnGuardarConsulta">Guardar consulta</button>
